@@ -24,7 +24,7 @@ DRAFTS_PATH = REPO_ROOT / "drafts.json"
 IMAGE_PATH = REPO_ROOT / "ig_image.png"
 
 CHAT_MODEL = "gpt-4o"
-IMAGE_MODEL = "gpt-image-1"
+IMAGE_MODEL = "gpt-image-2"
 IMAGE_SIZE = "1024x1024"
 
 
@@ -112,14 +112,12 @@ def generate_copy(client: OpenAI, readme: str, tool_name: str) -> dict:
 def build_image_prompt(readme: str, tool_name: str) -> str:
     snippet = readme[:1500]
     return (
-        f"A clean, modern, tech-aesthetic illustration representing the developer tool "
-        f"named '{tool_name}'. Minimalist composition, soft gradient background "
-        f"(deep blue to violet), subtle geometric shapes, glowing thin outlines, "
-        f"futuristic but friendly. No text, no logos, no human faces. "
-        f"Square format, suitable for an Instagram post.\n\n"
-        f"Tool context (for visual inspiration only, do not render any text):\n{snippet}"
+        f"一個簡潔、現代、科技感的插圖，代表名為 '{tool_name}' 的開發者工具。"
+        f"極簡構圖，柔和漸層背景（深藍到紫羅蘭），細膩幾何形狀，發光細輪廓，"
+        f"未來感但親切。無文字、無 logo、無人臉。"
+        f"正方形格式，適合 Instagram 貼文。\n\n"
+        f"工具說明（僅供視覺靈感參考，請勿渲染任何文字）：\n{snippet}"
     )
-
 
 def generate_image(client: OpenAI, readme: str, tool_name: str) -> bytes:
     prompt = build_image_prompt(readme, tool_name)
