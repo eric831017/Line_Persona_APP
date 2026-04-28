@@ -25,6 +25,12 @@ __pycache__/
 # Env / secrets
 .env
 .env.local
+.dev.vars
 *.p8
 *.p12
 *.mobileprovision
+
+# Node / Workers
+node_modules/
+backend/.wrangler/
+backend/dist/

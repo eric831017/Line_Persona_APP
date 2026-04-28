@@ -1,0 +1,26 @@
+{
+  "name": "line-persona-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers proxy for the LinePersona iOS app. Forwards distill / chat / correct calls to Anthropic, never persists user transcripts.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.91.0",
+    "hono": "^4.12.0",
+    "jose": "^6.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.15.0",
+    "@cloudflare/workers-types": "^4.20260426.0",
+    "typescript": "^6.0.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.85.0"
+  }
+}

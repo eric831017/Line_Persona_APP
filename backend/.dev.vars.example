@@ -1,0 +1,3 @@
+# Copy to `.dev.vars` for `wrangler dev`. Never commit `.dev.vars`.
+ANTHROPIC_API_KEY="sk-ant-..."
+APPLE_SHARED_SECRET="store-server-shared-secret"

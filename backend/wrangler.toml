@@ -1,0 +1,32 @@
+name = "line-persona-backend"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Models picked per design doc:
+#   - distill : Claude Opus 4.7   (precision-critical, one-shot)
+#   - chat    : Claude Sonnet 4.6 (fast + cheap, prompt-cached)
+#   - correct : Claude Sonnet 4.6
+[vars]
+MODEL_DISTILL = "claude-opus-4-7"
+MODEL_CHAT = "claude-sonnet-4-6"
+MODEL_CORRECT = "claude-sonnet-4-6"
+APPLE_AUDIENCE = "ai.linepersona.app"
+APPLE_BUNDLE_ID = "ai.linepersona.app"
+DAILY_TOKEN_LIMIT = "200000"
+
+# `wrangler secret put ANTHROPIC_API_KEY` (production)
+# Local dev: copy .dev.vars.example to .dev.vars
+
+# KV namespace for per-user usage counters. Create via:
+#   wrangler kv namespace create USAGE
+# then paste the id below.
+[[kv_namespaces]]
+binding = "USAGE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[observability]
+enabled = true
+
+[placement]
+mode = "smart"
