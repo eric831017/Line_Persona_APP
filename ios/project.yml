@@ -1,0 +1,116 @@
+name: LinePersonaApp
+options:
+  bundleIdPrefix: ai.linepersona
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hant
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  LinePersonaApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/LinePersonaApp
+    resources:
+      - path: Sources/LinePersonaApp/Resources
+        optional: true
+    dependencies:
+      - target: LinePersonaShareExt
+    info:
+      path: Sources/LinePersonaApp/Info.plist
+      properties:
+        CFBundleDisplayName: AI 朋友
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes:
+          - CFBundleURLName: ai.linepersona.app
+            CFBundleURLSchemes:
+              - linepersona
+        LP_API_BASE_URL: $(LP_API_BASE_URL)
+    entitlements:
+      path: Sources/LinePersonaApp/LinePersonaApp.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.ai.linepersona.shared
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)ai.linepersona.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.linepersona.app
+        TARGETED_DEVICE_FAMILY: "1"
+
+  LinePersonaShareExt:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/LinePersonaShareExt
+      - path: Sources/LinePersonaApp/Services/LineParser.swift
+      - path: Sources/LinePersonaApp/Services/AppConfig.swift
+      - path: Sources/LinePersonaApp/Stores/InboxBridge.swift
+    info:
+      path: Sources/LinePersonaShareExt/Info.plist
+      properties:
+        CFBundleDisplayName: 匯入到 AI 朋友
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsFileWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+    entitlements:
+      path: Sources/LinePersonaShareExt/LinePersonaShareExt.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.ai.linepersona.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.linepersona.app.shareext
+        TARGETED_DEVICE_FAMILY: "1"
+
+  LinePersonaAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/LinePersonaAppTests
+        excludes:
+          - "Fixtures/**"
+    resources:
+      - path: Tests/LinePersonaAppTests/Fixtures
+    dependencies:
+      - target: LinePersonaApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.linepersona.app.tests
+
+schemes:
+  LinePersonaApp:
+    build:
+      targets:
+        LinePersonaApp: all
+        LinePersonaShareExt: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LinePersonaAppTests
+    archive:
+      config: Release

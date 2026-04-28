@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Xcode
+ios/build/
+ios/DerivedData/
+ios/*.xcodeproj/
+ios/*.xcworkspace/
+ios/Pods/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Packages/
+Package.resolved
+
+# Python (legacy template)
+__pycache__/
+*.pyc
+.venv/
+
+# Env / secrets
+.env
+.env.local
+*.p8
+*.p12
+*.mobileprovision
